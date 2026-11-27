@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; pad=0.3; nodesep=0.35; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, penwidth=0, fontcolor="#191919", margin="0.18,0.08"];
+  edge [color="#666666", arrowsize=0.7, penwidth=1.3];
+
+  urban [label="Urban / rural", fillcolor="#efefef"];
+  female [label="Gender", fillcolor="#efefef"];
+  parent_edu [label="Parent education", fillcolor="#b6d5f8"];
+  income [label="Family income", fillcolor="#b6d5f8"];
+  prior [label="Prior score", fillcolor="#b6d5f8"];
+  motivation [label="Motivation\n(often unmeasured)", fillcolor="#ffffff", style="rounded,filled,dashed", penwidth=1.6, color="#257de0"];
+  distance [label="Distance to academy\n(instrument)", fillcolor="#b2eada"];
+  T [label="TUITION\n(treatment)", fillcolor="#f47230", fontcolor="#ffffff", fontsize=14];
+  hours [label="Study hours\n(mediator)", fillcolor="#ffe0a0"];
+  Y [label="FINAL SCORE\n(outcome)", fillcolor="#257de0", fontcolor="#ffffff", fontsize=14];
+  merit [label="Merit certificate\n(collider)", fillcolor="#fbd0d0"];
+
+  urban -> parent_edu; urban -> income; urban -> distance;
+  parent_edu -> income; parent_edu -> motivation; parent_edu -> prior; parent_edu -> Y;
+  income -> prior; income -> T; income -> Y;
+  motivation -> prior; motivation -> T; motivation -> hours; motivation -> Y;
+  prior -> T; prior -> Y;
+  distance -> T;
+  female -> Y;
+  T -> hours; hours -> Y;
+  T -> Y [color="#f47230", penwidth=3];
+  T -> merit; Y -> merit;
+  {rank=same; T; distance}
+}
